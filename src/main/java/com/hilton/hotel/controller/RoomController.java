@@ -1,0 +1,29 @@
+package com.hilton.hotel.controller;
+import com.hilton.hotel.dto.response.RoomResponse;
+import com.hilton.hotel.domain.RoomStatus;
+import com.hilton.hotel.domain.RoomType;
+import com.hilton.hotel.service.RoomService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import jakarta.validation.Valid;
+import java.util.List;
+
+@RestController
+@RequestMapping("api/v1/rooms")
+public class RoomController {
+
+    @Autowired
+    private RoomService roomService;
+
+
+    @GetMapping
+    public ResponseEntity<List<RoomResponse>> getAllRooms() {
+        List<RoomResponse> rooms = roomService.getAllRooms()
+                .stream().map(room -> RoomResponse.from(room)).toList();
+
+        return ResponseEntity.ok(rooms);
+    }
+
+}
