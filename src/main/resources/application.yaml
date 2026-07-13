@@ -12,10 +12,17 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:9001/realms/hotel-booking
+          issuer-uri: http://localhost:9001/realms/hotel-booking-system
 
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: update
     show-sql: true
+
+keycloak:
+  admin:
+    client-id: user-provisioning-client
+    client-secret: xWJHekG19Hqm9YzrYTWRB7ZTkPFfcQZO
+    realm: hotel-booking-system
+    server-url: http://localhost:9001

@@ -13,8 +13,5 @@ import java.util.Optional;
 public interface RoomRepository extends JpaRepository<Room, Long> {
     Optional<Room> findByRoomNumber(String roomNumber);
     boolean existsByRoomNumber(String roomNumber);
-    List<Room> findByStatus(RoomStatus status);
-    List<Room> findByType(RoomType type);
-    List<Room> findByTypeAndStatus(RoomType type, RoomStatus status);
-    List<Room> findByCapacityGreaterThanEqual(Integer capacity);
+
 }

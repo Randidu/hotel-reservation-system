@@ -2,8 +2,14 @@ package com.hilton.hotel.dto.request;
 import com.hilton.hotel.domain.RoomStatus;
 import com.hilton.hotel.domain.RoomType;
 import jakarta.validation.constraints.*;
+import lombok.*;
 import java.math.BigDecimal;
 
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class RoomRequest {
 
     @NotBlank(message = "Room number is required")
@@ -26,5 +32,6 @@ public class RoomRequest {
     private String description;
 
     private RoomStatus status = RoomStatus.AVAILABLE;
+
 
 }
