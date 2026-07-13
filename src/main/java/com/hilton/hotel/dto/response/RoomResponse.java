@@ -4,6 +4,7 @@ import com.hilton.hotel.domain.Room;
 import com.hilton.hotel.domain.RoomStatus;
 import com.hilton.hotel.domain.RoomType;
 import lombok.*;
+import org.springframework.http.ResponseEntity;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -35,4 +36,6 @@ public class RoomResponse {
                 .createdAt(room.getCreatedAt())
                 .build();
     }
+
+
 }

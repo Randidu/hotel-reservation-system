@@ -2,6 +2,7 @@ package com.hilton.hotel.service;
 
 import com.hilton.hotel.domain.Room;
 import com.hilton.hotel.dto.response.RoomResponse;
+import com.hilton.hotel.exception.RoomNotFoundException;
 import com.hilton.hotel.repository.RoomRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,5 +23,23 @@ public class RoomService {
         return roomRepository.findAll();
 
     }
+    @Transactional(readOnly = true)
+    public RoomResponse getRoomById(Long id) {
+        Room room = roomRepository.findById(id)
+                .orElseThrow(() -> new RoomNotFoundException(id));
+
+        return RoomResponse.from(room);
+    }
+
+    @Transactional(readOnly = true)
+    public RoomResponse getRoomByNumber(String roomNumber) {
+        Room room = roomRepository.findByRoomNumber(roomNumber)
+                .orElseThrow(() -> new RoomNotFoundException(roomNumber));
+
+        return RoomResponse.from(room);
+    }
+
+
+
 
 }
