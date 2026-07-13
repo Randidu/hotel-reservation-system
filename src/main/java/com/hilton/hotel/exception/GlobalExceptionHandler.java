@@ -21,15 +21,15 @@ public class GlobalExceptionHandler {
                 .build();
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponse);
     }
-    @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<com.hilton.hotel.exception.ErrorResponse> handleResourceNotFoundException(ResourceNotFoundException ex, HttpServletRequest req) {
-
-        log.info("Not Found {}: {}" , req.getRequestURI(), ex.getMessage());
-
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
-                new ErrorResponse(404, "Not Found", ex.getMessage())
-        );
-    }
+//    @ExceptionHandler(ResourceNotFoundException.class)
+//    public ResponseEntity<com.hilton.hotel.exception.ErrorResponse> handleResourceNotFoundException(ResourceNotFoundException ex, HttpServletRequest req) {
+//
+//        log.info("Not Found {}: {}" , req.getRequestURI(), ex.getMessage());
+//
+//        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
+//                new ErrorResponse(404, "Not Found", ex.getMessage())
+//        );
+//    }
 
     @ExceptionHandler(DuplicateResourceException.class)
     public ResponseEntity<ApiErrorResponse> handleDuplicateResource(DuplicateResourceException ex,
