@@ -1,5 +1,4 @@
 package com.hilton.hotel.config;
-
 import com.hilton.hotel.service.KeycloakRoleConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
