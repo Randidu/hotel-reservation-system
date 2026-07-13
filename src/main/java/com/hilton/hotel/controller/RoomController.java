@@ -21,9 +21,18 @@ public class RoomController {
     @GetMapping
     public ResponseEntity<List<RoomResponse>> getAllRooms() {
         List<RoomResponse> rooms = roomService.getAllRooms()
-                .stream().map(room -> RoomResponse.from(room)).toList();
+                .stream().map(RoomResponse::from).toList();
 
         return ResponseEntity.ok(rooms);
     }
+    @GetMapping("/{id}")
+    public ResponseEntity<RoomResponse> getRoomById(@PathVariable Long id) {
+        RoomResponse roomResponse = roomService.getRoomById(id);
+        return ResponseEntity.ok(roomResponse);
+    }
+
+
+
+
 
 }
